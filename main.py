@@ -7,8 +7,11 @@ Python 3.13, standard library only.
 
 import os
 
-INPUT_DIR = "/input"
-OUTPUT_DIR = "/output"
+# In the grader's containers these mounts are /input and /output; on the
+# process driver the same directories are handed over through these
+# variables, so read them from the environment with the same fallback.
+INPUT_DIR = os.environ.get("MAKEFUN_INPUT_DIR", "/input")
+OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
 
 
 def solve(data):
